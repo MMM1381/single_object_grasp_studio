@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Object Grasp Studio</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Single-Object Grasp Studio</div>
+  <div class="source-controls">
+    <label><input type="radio" name="srcmode" value="kinect" checked> KinectLab</label>
+    <label><input type="radio" name="srcmode" value="offline"> Offline</label>
+    <span id="src-kinect" class="src-group">
+      <select id="kinect-workspace" title="Workspace"></select>
+      <select id="kinect-scene" title="Completed raw scene"></select>
+      <input id="kinect-object" type="number" value="1" min="0" max="999" title="Object ID">
+      <button id="load-kinect">Load Target + Scene</button>
+    </span>
+    <span id="src-offline" class="src-group" hidden>
+      <select id="offline-object" title="Object cloud"></select>
+      <select id="offline-scene" title="Optional scene"><option value="">(no scene)</option></select>
+      <label class="chk"><input type="checkbox" id="offline-automm"> auto-mm</label>
+      <button id="load-offline">Load Files</button>
+    </span>
+  </div>
+  <div class="pills">
+    <span id="pill-kinect" class="pill">Kinect: ?</span>
+    <span id="pill-delta" class="pill">Delta: ?</span>
+    <span id="pill-mode" class="pill">SAFE</span>
+    <button id="stop-robot" class="danger">STOP ROBOT</button>
+  </div>
+</header>
+<div id="error" class="error" hidden></div>
+<div class="layout">
+  <aside class="panel" id="panel">
+    <div class="panel-head"><button id="toggle-panel">≡ Config Tuner</button></div>
+    <div id="panel-body">
+      <div id="config-groups"></div>
+      <div id="rule-toggles" class="card"></div>
+      <div id="source-info" class="muted"></div>
+      <div class="panel-actions sticky">
+        <button id="rerun">Re-run Pipeline</button>
+        <button id="save-config">Save to Config</button>
+        <button id="reset-config" class="secondary">Reset Defaults</button>
+      </div>
+    </div>
+  </aside>
+  <main class="main">
+    <div id="run-banner" class="run-banner" hidden>
+      <div class="rb-row">
+        <span id="run-banner-title" class="rb-title">Pipeline</span>
+        <span id="run-banner-state" class="pill"></span>
+        <span id="run-banner-elapsed" class="muted"></span>
+      </div>
+      <div id="run-banner-progress" class="rb-progress" hidden></div>
+      <pre id="run-banner-error" class="rb-error" hidden></pre>
+    </div>
+    <nav id="tabs" class="tabs"></nav>
+    <section id="tab-content" class="tab-content"></section>
+  </main>
+</div>
+<div id="lightbox" class="lightbox" hidden><img id="lightbox-img" alt="zoom"><span class="close">✕</span></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
